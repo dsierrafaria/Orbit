@@ -20,4 +20,5 @@ if (existsSync("appcast-production.xml") && existsSync("Orbit-1.0.14.dmg")) {
   mkdirSync("dist/updates", { recursive: true });
   copyFileSync("appcast-production.xml", "dist/updates/appcast.xml");
   copyFileSync("Orbit-1.0.14.dmg", "dist/updates/Orbit-1.0.14.dmg");
+  copyFileSync("Orbit-1.0.15.dmg", "dist/updates/Orbit-1.0.15.dmg");
 }

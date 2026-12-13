@@ -2,11 +2,11 @@
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
 --><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel>
 <title>Orbit Browser Updates</title><link>https://browser-orbit.pages.dev/updates/appcast.xml</link>
-<item><title>Orbit 1.0.14</title><pubDate>Sun, 13 Dec 2026 21:28:42 +0000</pubDate>
-<sparkle:version>202612131821</sparkle:version><sparkle:shortVersionString>1.0.14</sparkle:shortVersionString>
-<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion><description>Official Orbit Browser release for Apple Silicon.</description>
-<enclosure url="https://browser-orbit.pages.dev/updates/Orbit-1.0.14.dmg" length="12039008" type="application/octet-stream" sparkle:edSignature="sPYyQHP/jIdA0SRY0F6MDrprpgZrc+nSDZnnSc0wtYVK8rL1kbdyJIPm+8ZHcLKRC0FUS9XyTXkREE1mwQfuAA=="></enclosure>
+<item><title>Orbit 1.0.15</title><pubDate>Sun, 13 Dec 2026 22:04:09 +0000</pubDate>
+<sparkle:version>202612131857</sparkle:version><sparkle:shortVersionString>1.0.15</sparkle:shortVersionString>
+<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion><description>Replaces the experimental iCloud Passwords connection with a link to the official extension. Orbit password autofill remains available.</description>
+<enclosure url="https://browser-orbit.pages.dev/updates/Orbit-1.0.15.dmg" length="12007509" type="application/octet-stream" sparkle:edSignature="r9g36b4k6hZDyawm76PlARgeuIVdfBq4EZsvjAwqDoWiVMhh3Trft7EkN3vrU3Y6LXMgVuJIk3CzxKuQftUKBg=="></enclosure>
 </item></channel></rss><!-- sparkle-signatures:
-edSignature: j9vEXW8ScUrBjt+LHHhWsRBIqTeoyr+mlT+V4P/VVja8HC2hx+OtsTDme50VKo4T9RthNcYlsVIoe+gVDLr/CQ==
-length: 1097
+edSignature: l/ThT3l9VpWwRCvQmfX0/McCDqL0IJDjPJKGmapzBupRmmp+FVMdyURPMS5G0a+PEk2W493MQDksFlE0B5SYDw==
+length: 1183
 -->
