@@ -25,18 +25,18 @@ undo.addEventListener('click',()=>{
 });
 
 // Web adaptation of the native OrbitOrb core and satellite math.
-const orb=q('#panel-orb'), core=q('#orb-core'), dots=[...orb.querySelectorAll('g circle')], orbStatus=q('#orb-status');
+const orb=q('#panel-orb'), core=q('#orb-core'), dots=[...orb.querySelectorAll('g circle')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const satellites=[[18,152,.87,.15,.76],[16,159,.90,2.40,-.62],[14.5,166,.91,4.30,.57]];
-let orbFrame=0, orbTimer=0;
+let orbFrame=0;
 function animateOrb(level){
- cancelAnimationFrame(orbFrame);clearTimeout(orbTimer);
- orb.classList.add('active');orbStatus.textContent=reduce.matches?'Still preview (Reduce Motion).':'Orbit is thinking…';
+ cancelAnimationFrame(orbFrame);
+ orb.classList.add("active");
  const count=[0,1,1,2,2,3][level], start=performance.now();
  let current=0,prev=start,angles=satellites.map(s=>s[3]),visible=0;
  function draw(now){
   const still=reduce.matches,t=(now-start)/1000,dt=Math.min(.05,(now-prev)/1000);prev=now;
-  const working=t<3.8;current=still?level:current+((working?level:0)-current)*(1-Math.exp(-dt*2.6));
+  const working=t%5<3.8;current=still?level:current+((working?level:0)-current)*(1-Math.exp(-dt*2.6));
   visible=still?1:visible+((working?1:0)-visible)*(1-Math.exp(-dt*3.2));
   const cycle=.15+.065*current/5,intensity=.075+.32*current/5;
   const wave=still?.3:Math.sin(2*Math.PI*t*cycle-.75)+.12*Math.sin(4*Math.PI*t*cycle+.3);
@@ -46,13 +46,12 @@ function animateOrb(level){
    const d=dist+(still?0:Math.sin(t*.48+i*1.2)*2.5),a=still?phase:angles[i];
    dot.setAttribute('cx',200+d*Math.cos(a));dot.setAttribute('cy',200+d*vertical*Math.sin(a));dot.setAttribute('r',rad*(.84+.16*visible));dot.style.opacity=i<count?visible:0;
   });
-  if(!still&&t<5)orbFrame=requestAnimationFrame(draw);
-  else if(!still)finish();
+  if(!still)orbFrame=requestAnimationFrame(draw);
  }
- function finish(){orb.classList.remove('active');orbStatus.textContent='Motion adapted from the app.';}
- if(reduce.matches){draw(start);orbTimer=setTimeout(finish,4500);}else orbFrame=requestAnimationFrame(draw);
+ if(reduce.matches)draw(start);else orbFrame=requestAnimationFrame(draw);
 }
-q('#play-orb').addEventListener('click',()=>animateOrb(5));
+animateOrb(5);
+reduce.addEventListener("change",()=>animateOrb(5));
 document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>animateOrb(b.dataset.action==='compare'?5:2)));
 
 const strip=q('#feature-strip'), gPrev=q('#gallery-prev'), gNext=q('#gallery-next');
