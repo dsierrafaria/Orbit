@@ -9,3 +9,9 @@ for (const [folder, files] of Object.entries(groups)) {
   mkdirSync(base, { recursive: true });
   for (const file of files) copyFileSync(file, base + '/' + file);
 }
+
+import { existsSync } from "node:fs";
+mkdirSync("dist/updates/beta", { recursive: true });
+for (const name of ["Orbit-Beta-A.dmg", "Orbit-Beta-B.dmg", "appcast.xml"]) {
+  if (existsSync(name)) copyFileSync(name, "dist/updates/beta/" + name);
+}
