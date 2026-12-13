@@ -15,3 +15,9 @@ mkdirSync("dist/updates/beta", { recursive: true });
 for (const name of ["Orbit-Beta-A.dmg", "Orbit-Beta-B.dmg", "appcast.xml"]) {
   if (existsSync(name)) copyFileSync(name, "dist/updates/beta/" + name);
 }
+
+if (existsSync("appcast-production.xml") && existsSync("Orbit-1.0.14.dmg")) {
+  mkdirSync("dist/updates", { recursive: true });
+  copyFileSync("appcast-production.xml", "dist/updates/appcast.xml");
+  copyFileSync("Orbit-1.0.14.dmg", "dist/updates/Orbit-1.0.14.dmg");
+}
