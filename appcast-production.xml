@@ -2,11 +2,11 @@
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
 --><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel>
 <title>Orbit Browser Updates</title><link>https://browser-orbit.pages.dev/updates/appcast.xml</link>
-<item><title>Orbit 1.0.15</title><pubDate>Sun, 13 Dec 2026 22:04:09 +0000</pubDate>
-<sparkle:version>202612131857</sparkle:version><sparkle:shortVersionString>1.0.15</sparkle:shortVersionString>
-<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion><description>Replaces the experimental iCloud Passwords connection with a link to the official extension. Orbit password autofill remains available.</description>
-<enclosure url="https://browser-orbit.pages.dev/updates/Orbit-1.0.15.dmg" length="12007509" type="application/octet-stream" sparkle:edSignature="r9g36b4k6hZDyawm76PlARgeuIVdfBq4EZsvjAwqDoWiVMhh3Trft7EkN3vrU3Y6LXMgVuJIk3CzxKuQftUKBg=="></enclosure>
+<item><title>Orbit 1.0.16</title><pubDate>Sun, 13 Dec 2026 23:26:05 +0000</pubDate>
+<sparkle:version>202612132019</sparkle:version><sparkle:shortVersionString>1.0.16</sparkle:shortVersionString>
+<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion><description>Adds Appearance and Tab Intelligence to Welcome. Choose your theme, tab alignment and glass; preview Tab Flow or opt into automatic grouping. Existing settings are preserved.</description>
+<enclosure url="https://browser-orbit.pages.dev/updates/Orbit-1.0.16.dmg" length="12041696" type="application/octet-stream" sparkle:edSignature="/yIUqPeP0BrBcc65H+QwZMHP5olEj3Jnz6k7+HZxctTdhe3js6hsVy68uxxKQev+ykpEAr/jtRJC34mprijkCg=="></enclosure>
 </item></channel></rss><!-- sparkle-signatures:
-edSignature: l/ThT3l9VpWwRCvQmfX0/McCDqL0IJDjPJKGmapzBupRmmp+FVMdyURPMS5G0a+PEk2W493MQDksFlE0B5SYDw==
-length: 1183
+edSignature: xfpKEIIu24lbV1fn072gQOS/bc8eDPZVC6UbH/HgXvmeIi9Ss5iQc1Fb5KYi7zDIh5XVGtOk57Uij52mKd6sCA==
+length: 1222
 -->

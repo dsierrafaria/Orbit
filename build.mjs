@@ -21,4 +21,5 @@ if (existsSync("appcast-production.xml") && existsSync("Orbit-1.0.14.dmg")) {
   copyFileSync("appcast-production.xml", "dist/updates/appcast.xml");
   copyFileSync("Orbit-1.0.14.dmg", "dist/updates/Orbit-1.0.14.dmg");
   copyFileSync("Orbit-1.0.15.dmg", "dist/updates/Orbit-1.0.15.dmg");
+  copyFileSync("Orbit-1.0.16.dmg", "dist/updates/Orbit-1.0.16.dmg");
 }
