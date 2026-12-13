@@ -123,7 +123,7 @@ address.addEventListener('keydown',e=>{
  if(id){e.preventDefault();showAddressMode(id);}
 });
 
-const flow=q('#flow-bar'), flowOriginal=[...flow.children], yt=q('#flow-youtube'), wa=q('#flow-whatsapp'),flowPlay=q('#flow-play'),flowReset=q('#flow-reset'),flowStatus=q('#flow-status');
+const flow=q('#flow-bar'), flowOriginal=[...flow.children], yt=q('#flow-youtube'), wa=q('#flow-whatsapp'),flowPlay=q('#flow-play'),flowStatus=q('#flow-status');
 let flowTimers=[],flowAnimations=[];
 function stopFlow(){
  flowTimers.forEach(clearTimeout);flowTimers=[];flowAnimations.forEach(a=>a.cancel());flowAnimations=[];
@@ -139,16 +139,15 @@ function flowPair(){
  });
  flowStatus.textContent='YouTube and WhatsApp are now next to each other.';
 }
-flowPlay.addEventListener('click',()=>{
- stopFlow();flowReset.hidden=false;flowPlay.textContent='Replay tab motion';
+function playFlow(){
+ stopFlow();
  if(reduce.matches){flowPair();return;}
  flowStatus.textContent='Orbit notices the back-and-forth.';
  yt.classList.add('current');
  flowTimers.push(setTimeout(()=>{yt.classList.remove('current');wa.classList.add('current');},260),
  setTimeout(()=>{wa.classList.remove('current');yt.classList.add('current');},520),
  setTimeout(flowPair,790));
-});
-flowReset.addEventListener('click',()=>{stopFlow();flowPlay.textContent='Play tab motion';flowReset.hidden=true;flowStatus.textContent='YouTube and WhatsApp start four positions apart.';flowPlay.focus();});
+}
 
 let selectionTimer=0;
 const selectionAsk=q('#selection-ask'),selectionQuestion=q('#selection-question');
@@ -169,17 +168,17 @@ q('#selection-web-example').addEventListener('click',()=>{
  selectionQuestion.value='What is the weather like at the harbor this weekend?';selectionAsk.requestSubmit();
 });
 
-const groupPlay=q('#group-play'),groupReset=q('#group-reset'),groupLoose=q('#group-loose'),groupWindow=q('#group-window'),groupChips=q('#group-chips'),groupStatus=q('#group-status');
+const groupPlay=q('#group-play'),groupLoose=q('#group-loose'),groupWindow=q('#group-window'),groupChips=q('#group-chips'),groupStatus=q('#group-status');
 const groupToggles=[...groupChips.querySelectorAll('button')];let groupClones=[],groupRun=0;
 function resetGrouping(){
  groupRun++;groupClones.forEach(c=>c.remove());groupClones=[];
  groupLoose.style.display='';groupChips.hidden=true;groupToggles.forEach(b=>{b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true;});
- groupPlay.textContent='Play auto-grouping';groupReset.hidden=true;
+ groupToggles.forEach(b=>b.style.opacity='');
  groupStatus.textContent='Example from Orbit: Videos to watch (3 tabs) and MacBook (2 tabs).';
 }
 function playGrouping(){
  resetGrouping();const run=groupRun;
- groupReset.hidden=false;groupPlay.textContent='Replay auto-grouping';
+
  const tabs=[...groupLoose.children].map(el=>({text:el.textContent,topic:el.dataset.topic,rect:el.getBoundingClientRect()}));
  groupChips.hidden=false;groupLoose.style.display='none';
  const targets=Object.fromEntries(groupToggles.map(b=>[b.dataset.groupToggle,b.getBoundingClientRect()]));
@@ -202,9 +201,41 @@ function completeGrouping(){
  groupToggles.forEach(b=>b.style.opacity='');
  groupStatus.textContent='Grouped by topic: Videos to watch (3 tabs) and MacBook (2 tabs). Open either group to see its tabs.';
 }
-groupPlay.addEventListener('click',playGrouping);
-groupReset.addEventListener('click',()=>{resetGrouping();groupToggles.forEach(b=>b.style.opacity='');groupPlay.focus();});
 groupToggles.forEach(b=>b.addEventListener('click',()=>{
  const expand=b.getAttribute('aria-expanded')==='false';
  groupToggles.forEach(x=>{const show=x===b&&expand;x.setAttribute('aria-expanded',String(show));document.getElementById(x.getAttribute('aria-controls')).hidden=!show;});
 }));
+
+// Run both demonstrations while visible. Replay restarts without disabling the loop.
+function loopMotion(stage, replay, cycle, reset, blocked=()=>false){
+ let visible=false,timer=0,running=false;
+ function stop(){clearTimeout(timer);timer=0;running=false;}
+ function next(){
+  if(!visible||document.hidden||reduce.matches){stop();return;}
+  if(blocked()){timer=setTimeout(next,700);return;}
+  cycle();
+  timer=setTimeout(next,3600);
+ }
+ function sync(){
+  const ready=visible&&!document.hidden;
+  if(!ready){stop();reset();return;}
+  if(reduce.matches){stop();cycle();return;}
+  if(!running){running=true;next();}
+ }
+ replay.addEventListener('click',()=>{
+  stop();
+  cycle();
+  if(visible&&!document.hidden&&!reduce.matches){running=true;timer=setTimeout(next,3600);}
+ });
+ const observer=new IntersectionObserver(entries=>{
+  visible=entries[0].isIntersecting;sync();
+ },{threshold:.2});
+ observer.observe(stage);
+ document.addEventListener('visibilitychange',sync);
+ reduce.addEventListener('change',()=>{stop();sync();});
+}
+loopMotion(q('.group-motion'),groupPlay,playGrouping,resetGrouping,
+ ()=>groupWindow.contains(document.activeElement)||groupToggles.some(b=>b.getAttribute('aria-expanded')==='true'));
+loopMotion(q('.flow-stage'),flowPlay,playFlow,()=>{
+ stopFlow();flowStatus.textContent='YouTube and WhatsApp start four positions apart.';
+});
