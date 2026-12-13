@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Browser</title><meta name="description" content="A minimal macOS browser with on-device or cloud AI and vertical tabs.">
+<link rel="icon" href="./images/orbit-icon.webp" type="image/webp"><link rel="stylesheet" href="./orbit.css"><script src="./orbit.js" defer></script><script src="./orbit-reveal.js" defer></script>
+</head><body>
+<header class="shell top"><a class="brand" href="./" aria-label="Orbit home"><img src="./images/orbit-icon.webp" alt="" width="30" height="30">Orbit</a><a class="quiet" href="https://studio.duetostudio.workers.dev/">Dueto Studios</a></header>
+<main class="shell">
+<section class="hero" aria-labelledby="headline">
+<p class="eyebrow">For macOS</p><h1 id="headline">A quieter browser.</h1>
+<p>Fast on Mac. AI when you need it. Tabs that stay in order.</p>
+<div class="hero-speed">
+<div class="split hero-speed-copy"><h2 id="speed-title">Built for speed.</h2><p>Powered by WebKit. Search, switch tabs, and open AI from the keyboard. Keep browsing without waiting for AI when you don’t need it.</p></div>
+<figure class="reveal hero-reveal">
+<div class="hero-browser">
+<div class="hero-chrome" aria-hidden="true">
+<div class="hero-chrome-left"><span class="hero-lights"><i></i><i></i><i></i></span><svg viewBox="0 0 16 16"><path d="m9 4-4 4 4 4"/></svg><svg viewBox="0 0 16 16"><path d="m7 4 4 4-4 4"/></svg></div>
+<span class="hero-tab">New Tab</span>
+<div class="hero-chrome-right"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4v7m-2.4-2.4L8 11l2.4-2.4"/></svg><span class="hero-orb-dot"></span><svg viewBox="0 0 16 16"><path d="M5 3h6v10l-3-2.2L5 13z"/></svg></div>
+</div>
+<canvas id="reveal-stage" role="img" aria-label="The original Orbit logo reveal, framed inside an Orbit browser window"></canvas>
+</div>
+<figcaption class="caption reveal-caption"><div class="actions"><button id="play-reveal" type="button" hidden>Play logo reveal</button></div><span role="status" id="reveal-status"></span></figcaption>
+</figure></div>
+</section>
+<section class="gallery" aria-labelledby="gallery-title">
+<div class="split"><div><p class="eyebrow">Features</p><h2 id="gallery-title">A look inside Orbit.</h2></div><div class="actions gallery-controls" role="group" aria-label="Feature carousel controls"><button type="button" id="gallery-prev" aria-controls="feature-strip">Previous</button><button type="button" id="gallery-next" aria-controls="feature-strip">Next</button></div></div>
+<div class="feature-strip" id="feature-strip" role="region" aria-label="Orbit feature cards" tabindex="0">
+<a class="feature-card" href="#ai-title"><div class="card-visual visual-ai"><span>Orbit AI</span><img src="./images/orbit-ai-panel.png" alt="" width="584" height="1900"></div><strong>Ask the page</strong><small>Open the AI panel with <kbd>⌘ E</kbd>.</small></a>
+<a class="feature-card" href="#selection-title"><div class="card-visual visual-select"><span>Selection AI</span><div aria-hidden="true"><mark>Explain this paragraph.</mark><b></b></div></div><strong>Highlight to ask</strong><small>Bring AI to the text you select.</small></a>
+<a class="feature-card" href="#tabs-title"><div class="card-visual visual-tabs"><span>Vertical tabs</span><div aria-hidden="true"><b>Research</b><i>Notes</i><i>Reference</i><b>Reading list</b></div></div><strong>Group by topic</strong><small>Keep related tabs together.</small></a>
+<a class="feature-card" href="#address-title"><div class="card-visual visual-address"><span>Address bar</span><div aria-hidden="true"><b>Search or ask</b><kbd>Tab</kbd></div></div><strong>Type, then Tab</strong><small>Go straight to AI or search.</small></a>
+<a class="feature-card" href="#speed-title"><div class="card-visual visual-speed"><span>Native on Mac</span><img src="./images/orbit-icon.webp" alt="" width="192" height="188"></div><strong>Built for speed</strong><small>WebKit and keyboard shortcuts.</small></a>
+</div></section>
+<section class="address-section" aria-labelledby="address-title">
+<div class="split"><div><h2 id="address-title">Type, then Tab.</h2><p>Jump to Perplexity, YouTube, or ChatGPT from the address bar. Press Tab on an empty bar to open Orbit AI.</p></div></div>
+<div class="address-stage">
+<label class="eyebrow" for="address-demo">Try the address bar</label>
+<div class="address-field"><span class="address-chip" id="address-chip" hidden></span><input id="address-demo" type="text" placeholder="Type a service name, or leave it blank" autocomplete="off" spellcheck="false" aria-describedby="address-hint"><kbd aria-hidden="true">Tab</kbd></div>
+<div class="actions address-presets" role="group" aria-label="Try a destination">
+<button type="button" data-address="orbit" aria-pressed="false">Empty bar</button><button type="button" data-address="perplexity" aria-pressed="false">Perplexity</button><button type="button" data-address="youtube" aria-pressed="false">YouTube</button><button type="button" data-address="chatgpt" aria-pressed="false">ChatGPT</button><button type="button" id="address-reset" hidden>Reset</button>
+</div>
+<p class="caption" id="address-hint" aria-live="polite">Focus the bar and press Tab, or try a shortcut above.</p>
+<figure class="address-shot" id="address-shot" data-mode="">
+<div class="address-shot-frame">
+<div class="address-crop">
+<span class="address-still" aria-hidden="true">Search or enter a website</span>
+<img data-shot="orbit" src="./images/address-orbit.png" alt="" style="--image-width:147.76%;--offset-x:-49.09%;--offset-y:-53.13%">
+<img data-shot="perplexity" src="./images/address-perplexity.png" alt="" style="--image-width:148.84%;--offset-x:-46.81%;--offset-y:-45.24%">
+<img data-shot="youtube" src="./images/address-youtube.png" alt="" style="--image-width:145.80%;--offset-x:-55.40%;--offset-y:-77.46%">
+<img data-shot="chatgpt" src="./images/address-chatgpt.png" alt="" style="--image-width:129.70%;--offset-x:-55.93%;--offset-y:-85.45%">
+</div></div><figcaption class="caption">Actual Orbit address bar · choose a mode to preview it</figcaption></figure>
+</div><p class="caption">Interactive preview · No queries are sent.</p>
+</section>
+<section aria-labelledby="ai-title">
+<div class="split"><div><h2 id="ai-title">Ask the page.</h2><p>Summarize what’s open, or compare two tabs.</p></div><span class="shortcut"><kbd>⌘ E</kbd> opens AI in Orbit</span></div>
+<div class="window"><div class="bar"><span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span><span>Orbit</span><span class="bar-tail" aria-hidden="true">◌</span></div>
+<div class="ai-grid">
+<figure class="real-panel">
+<div class="panel-photo">
+<div class="panel-head"><img src="./images/orbit-ai-panel.png" alt="Orbit AI open in the app, showing suggested questions about the current page." width="584" height="1900">
+<svg id="panel-orb" class="panel-orb" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="93" fill="#fdfdfd"/><circle id="orb-core" cx="200" cy="200" r="82" fill="#161616"/><g fill="#161616"><circle/><circle/><circle/></g></svg></div>
+<div class="panel-footer"><img src="./images/orbit-ai-panel.png" alt="The real Orbit AI composer with Summarize and This page controls." width="584" height="1900"></div>
+</div>
+<figcaption class="caption">Actual Orbit AI panel · <a href="./images/orbit-ai-panel.png">Full screenshot</a></figcaption>
+</figure>
+<div class="agent"><div class="agent-title"><strong>Try an example</strong><span class="mode" id="mode">On this Mac</span></div>
+<div class="actions" role="group" aria-label="Try an Orbit AI action"><button type="button" data-action="sum" aria-pressed="true">Summarize</button><button type="button" data-action="compare" aria-pressed="false">Compare tabs</button></div>
+<div class="answer" aria-live="polite"><strong id="question">What’s the difference between the routes?</strong><p id="answer">The cliff walk is shorter and steeper. Pick the harbor route for an easier walk if you have more time.</p></div>
+<div class="actions motion-actions"><button id="play-orb" type="button">Play orb animation</button></div><p class="caption" id="orb-status" aria-live="polite">Motion adapted from the app.</p>
+</div></div></div>
+<p class="caption">The screenshot is real. Demo responses are illustrative; no AI requests are sent.</p>
+<div class="providers">
+<div class="split"><div><h3>Your choice of model.</h3><p>Run it on your Mac or connect a cloud provider.</p></div><div class="actions" role="group" aria-label="Preview AI model options"><button type="button" data-provider="local" aria-pressed="true">On this Mac</button><button type="button" data-provider="cloud" aria-pressed="false">Cloud API</button></div></div>
+<div class="provider-detail" aria-live="polite"><strong id="provider-names">Orbit’s local model · Ollama · LM Studio</strong><p id="provider-detail">Run a supported model on your Mac instead of sending prompts to a cloud provider.</p></div>
+</div></section>
+<section class="selection-section" aria-labelledby="selection-title"><div class="split"><div><h2 id="selection-title">Highlight. Then ask.</h2><p>Select text to bring up Orbit AI. Use a quick action or ask your own question. If the page doesn’t have the answer, Orbit can search Google.</p></div></div>
+<div class="select-stage">
+<div class="select-doc"><p class="eyebrow">Try selecting this text</p>
+<p id="select-text">The harbor route takes ten minutes longer, but its sheltered path makes it a better choice on windy days.</p>
+<div class="actions"><button type="button" id="select-sample">Select sample text</button></div>
+<div class="selection-pop"><button id="selection-orb" type="button" aria-label="Open Orbit AI actions" aria-expanded="false" aria-controls="selection-actions" hidden><span></span></button>
+<div class="selection-actions" id="selection-actions" role="group" aria-label="Orbit AI actions for selected text" hidden>
+<button type="button" data-selection="summary">Summarize</button><button type="button" data-selection="explain">Explain this</button><button type="button" data-selection="proofread">Proofread</button><button type="button" data-selection="translate">Translate</button>
+<form id="selection-ask" class="selection-ask">
+<label class="sr-only" for="selection-question">Ask Orbit AI about the selected text</label>
+<input id="selection-question" type="text" placeholder="Ask Orbit AI…" autocomplete="off" required maxlength="250">
+<div class="actions"><button type="submit">Ask</button><button type="button" id="selection-web-example">Try a web question</button></div>
+</form>
+</div></div>
+<p id="selection-result" class="selection-result" aria-live="polite" hidden></p>
+</div></div><p class="caption">Interactive preview · Sample responses. No questions or searches are sent.</p></section>
+<section class="tab-section" aria-labelledby="tabs-title">
+<div class="split"><div><h2 id="tabs-title">See every tab.</h2><p>Stack tabs vertically. Group by site or let AI group by topic.</p></div><span class="shortcut"><kbd>⌥ ⌘ G</kbd> organizes tabs in Orbit</span></div>
+<div class="window"><div class="bar"><span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span><span>Weekend planning</span><span class="bar-tail" aria-hidden="true">◌</span></div>
+<div class="tabs-grid"><aside aria-label="Example vertical tabs"><div class="rail-head">Tabs <span id="tab-count">6</span></div><div id="tab-list" class="tab-list"><span>Coastal trail map</span><span>Coffee near the harbor</span><span>Weekend weather</span><span>Harbor walking route</span><span>Bakery opening hours</span><span>Wind on the coast</span></div></aside>
+<div class="tab-story"><div><h3>Six tabs. Three topics.</h3><p>See the same tabs grouped by what they’re about.</p></div><div class="actions"><button id="organize" type="button">Organize tabs</button><button id="undo" type="button" hidden>Undo</button></div><p class="tab-status" id="tab-status" aria-live="polite">Example tabs only.</p></div></div></div>
+<p class="caption">Interactive preview · Groups can be collapsed and expanded.</p>
+</section>
+<section class="explore" aria-labelledby="explore-title">
+<div class="split"><div><h2 id="explore-title">More ways to browse.</h2><p>Explore the tools you’ll use every day.</p></div></div>
+<div class="explore-grid">
+<div class="explore-options" role="group" aria-label="Explore Orbit features">
+<button type="button" data-explore="spaces" aria-pressed="true"><strong>Spaces</strong><small>Separate tasks and projects.</small></button>
+<button type="button" data-explore="split" aria-pressed="false"><strong>Split View</strong><small>See pages side by side.</small></button>
+<button type="button" data-explore="read" aria-pressed="false"><strong>Read Later</strong><small>Save a page without keeping it open.</small></button>
+<button type="button" data-explore="quick" aria-pressed="false"><strong>Quick Actions</strong><small>Find actions from the keyboard.</small></button>
+</div>
+<div class="explore-preview" aria-live="polite"><div class="explore-example"><strong id="explore-name">Spaces</strong><p id="explore-info">Keep work tabs apart from weekend plans.</p><div class="explore-items" id="explore-items"><span>Work</span><span>Weekend</span></div></div></div>
+</div><p class="caption">Illustrated examples.</p></section>
+<section class="new-feature" aria-labelledby="auto-groups-title">
+<div class="split"><div><p class="eyebrow">Tab Organizer</p><h2 id="auto-groups-title">Groups that name themselves.</h2><p>When automatic topic grouping is on, Orbit uses AI to find related tabs and give each group a name.</p></div></div>
+<figure class="group-motion">
+<div class="group-window" id="group-window">
+<div class="group-toolbar">
+<span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+<div class="group-chips" id="group-chips" hidden>
+<button type="button" data-group-toggle="video" aria-expanded="false" aria-controls="group-video-items">Videos to watch <span>3</span></button>
+<button type="button" data-group-toggle="mac" aria-expanded="false" aria-controls="group-mac-items">MacBook <span>2</span></button>
+</div><span class="group-newtab">New Tab</span>
+</div>
+<div class="group-scene">
+<div id="group-loose"><span data-topic="video">Motion design</span><span data-topic="mac">MacBook Air</span><span data-topic="video">Editing tips</span><span data-topic="mac">MacBook reviews</span><span data-topic="video">Weekend watchlist</span></div>
+<div id="group-video-items" class="group-contents" hidden><strong>Videos to watch</strong><span>Motion design · Editing tips · Weekend watchlist</span></div>
+<div id="group-mac-items" class="group-contents" hidden><strong>MacBook</strong><span>MacBook Air · MacBook reviews</span></div>
+</div></div>
+<figcaption class="caption"><div class="actions"><button type="button" id="group-play">Play auto-grouping</button><button type="button" id="group-reset" hidden>Reset</button></div><p class="caption" id="group-status" aria-live="polite">Example from Orbit: Videos to watch (3 tabs) and MacBook (2 tabs).</p></figcaption>
+</figure>
+</section>
+<section class="new-feature" aria-labelledby="flow-title">
+<div class="split"><div><p class="eyebrow">Tab Flow</p><h2 id="flow-title">Keep the tabs you switch between close.</h2><p>Orbit notices when you go back and forth between tabs and can bring them next to each other.</p></div></div>
+<div class="flow-stage">
+<div class="flow-bar" id="flow-bar" aria-label="Example tab bar">
+<div class="flow-tab" id="flow-youtube"><i class="flow-icon tube" aria-hidden="true">▶</i><span>YouTube</span></div>
+<div class="flow-tab"><i class="flow-icon" aria-hidden="true">□</i><span>Notes</span></div>
+<div class="flow-tab"><i class="flow-icon" aria-hidden="true">☁</i><span>Weather</span></div>
+<div class="flow-tab"><i class="flow-icon" aria-hidden="true">▦</i><span>Calendar</span></div>
+<div class="flow-tab" id="flow-whatsapp"><i class="flow-icon wa" aria-hidden="true">◔</i><span>WhatsApp</span></div>
+</div>
+<div class="flow-actions actions"><button id="flow-play" type="button">Play tab motion</button><button id="flow-reset" type="button" hidden>Reset</button></div>
+<p class="caption" id="flow-status" aria-live="polite">YouTube and WhatsApp start four positions apart.</p>
+</div>
+<p class="caption">Motion demo · Example tabs only.</p>
+</section>
+</main>
+<footer class="shell"><details><summary>Credits</summary><p>Based on <a href="https://github.com/driceroland/Search">Search Browser</a> by Office Commun. <a href="https://github.com/driceroland/Search/blob/main/LICENSE">MIT license</a> · <a href="./fonts/OFL.txt">Inter license</a></p></details></footer>
+</body></html>
